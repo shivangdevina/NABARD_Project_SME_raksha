@@ -1,4 +1,4 @@
-# AgriCredit AI
+# SME Raksha
 
 > An agentic, graph-enhanced credit intelligence engine for thin-file rural micro-enterprises, smallholder farmers, self-help groups, and agricultural cooperatives.
 
@@ -8,16 +8,16 @@
 ![Databases](https://img.shields.io/badge/data-PostgreSQL%20%7C%20TimescaleDB%20%7C%20Neo4j-336791)
 ![Frontend](https://img.shields.io/badge/frontend-React%20PWA-61DAFB)
 
-AgriCredit AI replaces a single opaque credit score with an explainable, multi-agent assessment of physical, financial, operational, policy, and community signals. Independent analyst agents use live tools, a supervisor preserves contradictions between their findings, and a Neo4j mutual-guarantee graph adds a network-aware risk adjustment.
+SME Raksha replaces a single opaque credit score with an explainable, multi-agent assessment of physical, financial, operational, policy, and community signals. Independent analyst agents use live tools, a supervisor preserves contradictions between their findings, and a Neo4j mutual-guarantee graph adds a network-aware risk adjustment.
 
 The result is a traceable credit recommendation designed for environments where conventional bureau histories and formal collateral are incomplete or unavailable.
 
 > [!IMPORTANT]
-> AgriCredit AI is decision-support infrastructure, not a substitute for regulated underwriting, human review, fair-lending controls, or borrower consent. It must not use protected characteristics or unverified community claims to make lending decisions.
+> SME Raksha is decision-support infrastructure, not a substitute for regulated underwriting, human review, fair-lending controls, or borrower consent. It must not use protected characteristics or unverified community claims to make lending decisions.
 
 ## Table of contents
 
-- [Why AgriCredit AI](#why-agricredit-ai)
+- [Why SME Raksha](#why-sme-raksha)
 - [Core capabilities](#core-capabilities)
 - [System architecture](#system-architecture)
 - [Agentic orchestration](#agentic-orchestration)
@@ -39,11 +39,11 @@ The result is a traceable credit recommendation designed for environments where 
 - [Contributing](#contributing)
 - [License](#license)
 
-## Why AgriCredit AI
+## Why SME Raksha
 
 Traditional underwriting usually assumes that a borrower has structured financial statements, a long credit history, formal collateral, and reliable digital connectivity. Many viable rural businesses do not.
 
-AgriCredit AI evaluates alternative, permissioned evidence such as:
+SME Raksha evaluates alternative, permissioned evidence such as:
 
 - Expected yield, cultivated area, and commodity price scenarios.
 - Weather, crop calendar, soil, irrigation, and production-completion risk.
@@ -115,9 +115,9 @@ flowchart TD
     objectstore --> analysts
 
     analysts --> supervisor["Supervisor Engine<br/>Confidence weighting, policy rules, tension detection"]
-    supervisor --> graph["Mutual-Guarantee Graph Post-Processor<br/>Vouch weighting, propagation, collusion checks"]
-    neo4j --> graph
-    graph --> results["Final Assessment and Immutable Audit Trail"]
+    supervisor --> graphProcessor["Mutual-Guarantee Graph Post-Processor<br/>Vouch weighting, propagation, collusion checks"]
+    neo4j --> graphProcessor
+    graphProcessor --> results["Final Assessment and Immutable Audit Trail"]
     results --> farmer["Borrower PWA and Voice Assistant"]
     results --> officer["Field Officer Dashboard"]
     results --> lender["Lender API and Portfolio Monitoring"]
@@ -147,9 +147,9 @@ flowchart LR
     contract --> supervisor["Supervisor synthesis"]
     supervisor --> review{"Review required?"}
     review -->|"Yes"| human["Authorized human review"]
-    review -->|"No"| graph["Graph adjustment"]
-    human --> graph
-    graph --> decision["Final recommendation and audit record"]
+    review -->|"No"| graphAdjustment["Graph adjustment"]
+    human --> graphAdjustment
+    graphAdjustment --> decision["Final recommendation and audit record"]
 ```
 
 Each analyst follows a bounded ReAct loop:
@@ -423,7 +423,7 @@ Technology choices are intentionally replaceable. Production deployments should 
 This structure is a recommended implementation layout. Adjust it to match the actual repository before treating the setup commands below as authoritative.
 
 ```text
-agricredit-ai/
+sme-raksha/
 ├── apps/
 │   ├── borrower-pwa/             # Offline-first borrower experience
 │   └── officer-dashboard/        # Field officer and portfolio interface
@@ -477,8 +477,8 @@ agricredit-ai/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/agricredit-ai.git
-cd agricredit-ai
+git clone https://github.com/your-org/sme-raksha.git
+cd sme-raksha
 ```
 
 ### 2. Configure the environment
@@ -534,8 +534,8 @@ Use `.env.example` as the canonical list of supported variables. A typical local
 APP_ENV=development
 API_PORT=8000
 
-POSTGRES_URL=postgresql+psycopg://user:password@localhost:5432/agricredit
-TIMESCALE_URL=postgresql+psycopg://user:password@localhost:5433/agricredit_ts
+POSTGRES_URL=postgresql+psycopg://user:password@localhost:5432/sme_raksha
+TIMESCALE_URL=postgresql+psycopg://user:password@localhost:5433/sme_raksha_ts
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
 NEO4J_PASSWORD=change-me
@@ -645,7 +645,7 @@ The system needs more than conventional unit tests because score quality, tool g
 
 ## Security, privacy, and responsible lending
 
-AgriCredit AI handles sensitive financial and livelihood data. Privacy, security, and fair-lending controls are product requirements, not deployment add-ons.
+SME Raksha handles sensitive financial and livelihood data. Privacy, security, and fair-lending controls are product requirements, not deployment add-ons.
 
 ### Required controls
 
@@ -699,7 +699,7 @@ Recommended production practices:
 
 ## Business model
 
-AgriCredit AI is designed as explainable alternative-credit infrastructure for institutions serving thin-file rural borrowers.
+SME Raksha is designed as explainable alternative-credit infrastructure for institutions serving thin-file rural borrowers.
 
 ### Target customers
 
